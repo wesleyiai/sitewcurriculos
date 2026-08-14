@@ -1787,7 +1787,7 @@
             font-size: .73rem;
         }
 
-        #btn-pagar {
+        #btn-pagar, #btn-pagar-carta {
             width: 100%;
             padding: 18px;
             background: linear-gradient(135deg, var(--laranja), var(--laranja2));
@@ -1802,7 +1802,7 @@
             margin-top: 8px;
         }
 
-        #btn-pagar:hover {
+        #btn-pagar:hover, #btn-pagar-carta:hover {
             transform: translateY(-2px);
             box-shadow: 0 12px 40px rgba(232, 98, 26, .5);
         }
@@ -3749,7 +3749,7 @@
                 padding: 16px;
             }
 
-            #btn-pagar {
+            #btn-pagar, #btn-pagar-carta {
                 padding: 16px;
                 font-size: 1rem;
             }
@@ -5482,6 +5482,11 @@
                 <path d="M14 2v6h6" />
                 <path d="M9 13h6M9 17h6" />
             </symbol>
+            <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M2 6l10 7 10-7" />
+            </symbol>
             <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 18h20l-1.5-9-5 4-3.5-7-3.5 7-5-4z" />
@@ -5801,6 +5806,22 @@
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Entrega rápida via WhatsApp</li>
                 </ul>
                 <div class="plano-garantia"><svg class="ico"><use href="#i-shield"></use></svg> Currículo pronto em minutos, sem espera</div>
+                <button class="btn-pl">Selecionar este plano</button>
+            </div>
+            <div class="plano" id="plano-carta-avulsa" onclick="selecionarPlano('carta-avulsa')">
+                <div class="plano-inner-shine"></div>
+                <div class="p-ico"><svg class="ico"><use href="#i-mail"></use></svg></div>
+                <div class="ph-title">Carta de Apresentação</div>
+                <div class="pdesc">Pra quem já tem currículo e só precisa da carta</div>
+                <div class="preco-lock"><svg class="ico"><use href="#i-lock"></use></svg>Investimento revelado ao final</div>
+                <ul>
+                    <li><svg class="ico li-check"><use href="#i-check"></use></svg>Carta personalizada com seus dados</li>
+                    <li><svg class="ico li-check"><use href="#i-check"></use></svg>Pronta pra enviar junto do currículo nas vagas</li>
+                    <li><svg class="ico li-check"><use href="#i-check"></use></svg>Formulário rápido, sem enrolação</li>
+                    <li><svg class="ico li-check"><use href="#i-check"></use></svg>PDF de alta qualidade</li>
+                    <li><svg class="ico li-check"><use href="#i-check"></use></svg>Entrega rápida via WhatsApp</li>
+                </ul>
+                <div class="plano-garantia"><svg class="ico"><use href="#i-shield"></use></svg> Carta pronta em minutos, sem espera</div>
                 <button class="btn-pl">Selecionar este plano</button>
             </div>
         </div>
@@ -6160,6 +6181,79 @@
         </div>
     </section>
 
+    <!-- FORMULÁRIO LEVE — CARTA DE APRESENTAÇÃO AVULSA -->
+    <section class="section" id="secao-formulario-carta" style="display:none">
+        <div style="text-align:center;margin-bottom:40px">
+            <div class="eyebrow">Etapa 2 de 3</div>
+            <h2 class="s-title">Preencha seus dados</h2>
+            <p class="s-sub">Rapidinho — só o essencial pra montar sua carta.</p>
+        </div>
+        <div class="form-wrap">
+            <div class="fcard">
+                <div class="fcard-head">
+                    <div class="fcard-num">1</div>
+                    <div>
+                        <h3>Dados Pessoais</h3>
+                        <p>Pra identificação e pra sabermos onde te enviar a carta</p>
+                    </div>
+                </div>
+                <div class="frow">
+                    <div class="fg"><label>📋 Nome Completo *</label><input type="text" id="fc-nome"
+                            placeholder="Seu nome completo"></div>
+                    <div class="fg"><label>📱 Telefone/WhatsApp *</label><input type="tel" id="fc-tel"
+                            placeholder="(82) 99999-9999" inputmode="numeric" maxlength="15"></div>
+                </div>
+                <div class="frow">
+                    <div class="fg"><label>📧 E-mail *</label><input type="email" id="fc-email"
+                            placeholder="seu@email.com"></div>
+                    <div class="fg"><label>📌 Cidade e Estado *</label>
+                        <div style="display:flex;gap:8px">
+                            <input type="text" id="fc-cidade" placeholder="Ex: Maceió" style="flex:2">
+                            <input type="text" id="fc-estado" placeholder="UF" maxlength="2" style="flex:1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fcard">
+                <div class="fcard-head">
+                    <div class="fcard-num">2</div>
+                    <div>
+                        <h3>Sobre a Vaga e Você</h3>
+                        <p>O que vai entrar na sua carta</p>
+                    </div>
+                </div>
+                <div class="frow">
+                    <div class="fg full"><label>🎯 Cargo que você está buscando</label><input type="text"
+                            id="fc-cargo" placeholder="Ex: Atendente de loja"></div>
+                </div>
+                <div class="frow">
+                    <div class="fg full">
+                        <label>🎯 Objetivo Profissional</label>
+                        <textarea id="fc-objetivo" placeholder="Ex: Busco uma oportunidade para crescer profissionalmente."></textarea>
+                    </div>
+                </div>
+                <div class="frow">
+                    <div class="fg full">
+                        <label>📚 Cursos (se tiver)</label>
+                        <textarea id="fc-cursos"
+                            placeholder="Informe os cursos que você já fez, ou deixe em branco."></textarea>
+                    </div>
+                </div>
+                <div class="frow">
+                    <div class="fg full">
+                        <label>⚡ Qualidades *</label>
+                        <textarea id="fc-qual"
+                            placeholder="Exemplo: Sou pontual, comunicativo(a), aprendo rápido, organizado(a), trabalho bem em equipe..."
+                            style="min-height:100px"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-pagar-carta" onclick="validarFormCarta()">Continuar para pagamento →</button>
+        </div>
+    </section>
+
     <!-- PAGAMENTO -->
 
     <!-- ══ TELA DE COMPARTILHAMENTO ══ -->
@@ -6171,7 +6265,7 @@
             <div class="share-header" id="share-header">
                 <span class="share-rocket">🚀</span>
                 <h2 class="share-titulo">Falta só <span>mais um passo!</span></h2>
-                <p class="share-desc">
+                <p class="share-desc" id="share-desc">
                     Compartilhe o site no seu <strong style="color:var(--laranja2)">Status do WhatsApp</strong> e ajude mais gente a
                     conquistar um emprego com um currículo profissional.
                     Após concluir, seu pagamento será liberado automaticamente!
@@ -6245,13 +6339,13 @@
         </div>
         <div class="pag-wrap">
             <div class="pag-card">
-                <div class="pag-reveal-kicker">🎉 Seu currículo está pronto! Aqui está o seu investimento:</div>
+                <div class="pag-reveal-kicker" id="pag-kicker">🎉 Seu currículo está pronto! Aqui está o seu investimento:</div>
                 <div class="pag-tag" id="pag-tag">Plano</div>
                 <div class="pag-desconto-nota" id="pag-desconto-nota" style="display:none">🎉 Desconto de indicação de
                     20% aplicado!</div>
                 <div class="pag-val" id="pag-val-wrap">R$ <em id="pag-valor">0,00</em></div>
                 <div class="pag-reveal-note"><svg class="ico"><use href="#i-shield"></use></svg>Valor final. Sem taxas escondidas.</div>
-                <label class="pag-bump" for="chk-carta">
+                <label class="pag-bump" for="chk-carta" id="bump-carta-row">
                     <input type="checkbox" id="chk-carta" onchange="atualizarValorExibicao()">
                     <div>
                         <div class="pag-bump-title">✉️ Adicione a Carta de Apresentação — <em>+ R$ 2,90</em></div>
@@ -6272,14 +6366,14 @@
                         <div class="pag-bump-desc">O que levar, o que perguntar pro recrutador e os erros mais comuns a evitar. Um guia rápido pra chegar mais confiante.</div>
                     </div>
                 </label>
-                <p class="pag-status" id="pag-status">Você será levado para um checkout seguro (Pix ou cartão). Seu currículo é liberado automaticamente assim que o pagamento for confirmado.</p>
+                <p class="pag-status" id="pag-status">Você será levado para um checkout seguro (Pix ou cartão). Seu pedido é liberado automaticamente assim que o pagamento for confirmado.</p>
                 <div
                     style="display:flex;align-items:flex-start;gap:10px;background:#FFF3CD;border:2px solid #FF7A2F;border-radius:12px;padding:14px 16px;margin:0 0 18px;text-align:left;">
                     <span style="font-size:1.3rem;line-height:1">⚠️</span>
                     <div>
                         <strong style="color:#8A4B00;">Depois de pagar, VOLTE para esta página.</strong>
                         <div style="color:#8A4B00;font-size:.88rem;margin-top:2px;">Não feche esta aba — é aqui que
-                            seu currículo é liberado automaticamente após a confirmação do pagamento.</div>
+                            seu pedido é liberado automaticamente após a confirmação do pagamento.</div>
                     </div>
                 </div>
                 <button id="btn-confirmar" onclick="iniciarPagamento()" style="display:flex">
@@ -6297,7 +6391,7 @@
         <div class="suc-card">
             <div class="suc-anim">🎉</div>
             <h2>Pedido recebido!</h2>
-            <p>Seu currículo em PDF já está pronto! Baixe abaixo agora mesmo.</p>
+            <p id="suc-desc">Seu currículo em PDF já está pronto! Baixe abaixo agora mesmo.</p>
             <div id="curriculo-loading" style="margin:16px 0;font-size:.9rem;color:var(--sub)">⏳ Gerando
                 seu PDF...</div>
             <div id="curriculo-erro" style="display:none;margin:16px 0;">
@@ -6719,7 +6813,8 @@
         const planos = {
             basico: { nome: 'Básico sem Foto', preco: '9,90', temFoto: false },
             premium: { nome: 'Premium com Foto', preco: '14,90', temFoto: true },
-            estagio: { nome: 'Currículo para Estágio', preco: '12,90', temFoto: null }
+            estagio: { nome: 'Currículo para Estágio', preco: '12,90', temFoto: null },
+            'carta-avulsa': { nome: 'Carta de Apresentação', preco: '7,90', temFoto: false }
         };
         // Substitui os ~7 lugares que antes comparavam `plano === 'premium'`
         // direto pra saber se tem foto — no plano Estágio isso não é fixo,
@@ -6770,6 +6865,18 @@
             document.querySelectorAll('.plano').forEach(p => p.classList.remove('sel'));
             document.getElementById('plano-' + t).classList.add('sel');
             const p = planos[t];
+
+            if (t === 'carta-avulsa') {
+                // Produto avulso — não usa o formulário completo do currículo,
+                // tem sua própria seção mais enxuta (ver #secao-formulario-carta).
+                document.getElementById('secao-formulario').style.display = 'none';
+                document.body.classList.add('modo-foco');
+                const sc = document.getElementById('secao-formulario-carta');
+                sc.style.display = 'block';
+                setTimeout(() => sc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+                return;
+            }
+            document.getElementById('secao-formulario-carta').style.display = 'none';
             document.getElementById('form-pl-nome').textContent = p.nome;
 
             if (t === 'estagio') {
@@ -6958,6 +7065,37 @@
             }
         });
 
+        // Validação leve do produto avulso "Carta de Apresentação" — não usa
+        // validarForm() porque os campos obrigatórios dela (nasc, cep, bairro,
+        // cnh...) são específicos de currículo e não fazem sentido aqui.
+        function validarFormCarta() {
+            const nome = document.getElementById('fc-nome').value.trim();
+            const tel = document.getElementById('fc-tel').value.trim();
+            const email = document.getElementById('fc-email').value.trim();
+            const cidade = document.getElementById('fc-cidade').value.trim();
+            const estado = document.getElementById('fc-estado').value.trim();
+            const qual = document.getElementById('fc-qual').value.trim();
+            if (!nome) { alert('Informe seu nome completo.'); return; }
+            if (!tel) { alert('Informe seu WhatsApp.'); return; }
+            if (!email) { alert('Informe seu e-mail.'); return; }
+            if (!cidade) { alert('Informe sua cidade.'); return; }
+            if (!estado) { alert('Informe seu estado.'); return; }
+            if (!qual) { alert('Informe suas qualidades.'); return; }
+            const objetivo = document.getElementById('fc-objetivo').value.trim();
+            const cursos = document.getElementById('fc-cursos').value.trim();
+            const cargo = document.getElementById('fc-cargo').value.trim();
+
+            cartaApresentacao = true;
+            dados = {
+                nome, tel, email, cidade, estado, objetivo, qual, cursos,
+                exps: cargo ? [{ empresa: '', periodo: '', cargo }] : []
+            };
+
+            document.getElementById('secao-formulario-carta').style.display = 'none';
+            mostrarCompartilhamento();
+            if (typeof atualizarProgress === 'function') atualizarProgress(2);
+        }
+
         function validarForm() {
             const nome = document.getElementById('f-nome').value.trim();
             const nasc = document.getElementById('f-nasc').value.trim();
@@ -7040,6 +7178,22 @@
             else document.getElementById('cv-exp-s').innerHTML = '<div class="cv-mt">💼 Experiência Profissional</div><p style="color:var(--sub);font-size:9pt">Sem experiências anteriores informadas.</p>';
         }
 
+        // Equivalente a montarMsgWhatsapp(), mas pro produto avulso "Carta de
+        // Apresentação" — não usa os campos de currículo (nasc, cep, bairro,
+        // escolaridade, experiências...) porque o dados leve não os tem.
+        function montarMsgWhatsappCarta() {
+            const p = planos[plano], d = dados;
+            let valorTotal = parseFloat(p.preco.replace(',', '.'));
+            if (mensagemVagas) valorTotal += MENSAGEM_PRECO;
+            if (checklistEntrevista) valorTotal += CHECKLIST_PRECO;
+            const valorTotalTxt = valorTotal.toFixed(2).replace('.', ',');
+            const mensagemTxt = mensagemVagas ? '\n\n💬 Também adquiri o Modelo de Mensagem para Vagas (+R$ 3,50).' : '';
+            const checklistTxt = checklistEntrevista ? '\n\n📋 Também adquiri o Checklist Antes da Entrevista (+R$ 1,90).' : '';
+            return encodeURIComponent(
+                `Olá, WCurrículos! 👋\n\nRealizei o pagamento da *Carta de Apresentação* (R$ ${valorTotalTxt}).${mensagemTxt}${checklistTxt}\n\n📋 *DADOS:*\n👤 ${d.nome}\n📧 ${d.email}\n📱 ${d.tel}\n📍 ${d.cidade} – ${d.estado}\n\n🎯 *OBJETIVO:*\n${d.objetivo || 'Não informado'}\n\n⚡ *QUALIDADES:*\n${d.qual}\n\nAguardo minha carta! 😊`
+            );
+        }
+
         // Monta a mensagem com todos os dados do currículo (mesmo conteúdo que
         // ia por e-mail), pra mandar pro WhatsApp — seja no auto-open ou no
         // clique manual do botão de reserva.
@@ -7068,10 +7222,22 @@
         // "Falar com WCurrículos no WhatsApp" sempre fica pronto com os dados
         // completos como reserva, caso o auto-open seja bloqueado.
         function finalizarPedidoPago() {
-            // gerarCV() é a versão redefinida mais abaixo (gerarEEnviarCV): gera o PDF
-            // com o modelo certo (Básico/Premium, já com a logo) e envia por e-mail.
-            gerarCV();
-            iniciarTimeoutCurriculo();
+            const isCartaAvulsa = plano === 'carta-avulsa';
+            const sucDesc = document.getElementById('suc-desc');
+            if (isCartaAvulsa) {
+                // Produto avulso não tem currículo — pula a geração/PDF do
+                // currículo e o spinner de "Gerando seu PDF..." que ficaria
+                // preso pra sempre esperando um PDF que nunca vai existir.
+                if (sucDesc) sucDesc.textContent = 'Sua Carta de Apresentação em PDF já está pronta! Baixe abaixo agora mesmo.';
+                const loading = document.getElementById('curriculo-loading');
+                if (loading) loading.style.display = 'none';
+            } else {
+                if (sucDesc) sucDesc.textContent = 'Seu currículo em PDF já está pronto! Baixe abaixo agora mesmo.';
+                // gerarCV() é a versão redefinida mais abaixo (gerarEEnviarCV): gera o PDF
+                // com o modelo certo (Básico/Premium, já com a logo) e envia por e-mail.
+                gerarCV();
+                iniciarTimeoutCurriculo();
+            }
             if (cartaApresentacao) {
                 try {
                     cartaPdfDataUri = gerarCartaApresentacao(dados);
@@ -7116,7 +7282,7 @@
                 }
             }
             setTimeout(() => s.scrollIntoView({ behavior: 'smooth' }), 300);
-            const msgWpp = montarMsgWhatsapp();
+            const msgWpp = isCartaAvulsa ? montarMsgWhatsappCarta() : montarMsgWhatsapp();
             const linkWpp = `https://wa.me/${WPP}?text=${msgWpp}`;
             document.getElementById('btn-wpp-suc').href = linkWpp;
             // Não abre o pop-up aqui — fica guardado e só é aberto quando o
@@ -7135,8 +7301,9 @@
             const linkIndicacao = `${window.location.origin}/?ref=${telefone}`;
             const linkEl = document.getElementById('indicacao-link');
             if (linkEl) linkEl.textContent = linkIndicacao;
+            const textoServico = plano === 'carta-avulsa' ? 'minha carta de apresentação' : 'meu currículo profissional';
             const msg = encodeURIComponent(
-                `Acabei de fazer meu currículo profissional na WCurrículos e recomendo! ` +
+                `Acabei de fazer ${textoServico} na WCurrículos e recomendo! ` +
                 `Use meu link e ganhe 20% de desconto: ${linkIndicacao}`
             );
             const wppLink = document.getElementById('indicacao-wpp');
@@ -7160,7 +7327,9 @@
         // específico de UI de navegador (scroll, popup do wa.me, seção de
         // sucesso), que não fazem sentido numa página headless descartável.
         function finalizarPedidoPagoHeadless() {
-            renderResumeForHeadlessCapture(dados);
+            if (plano !== 'carta-avulsa') {
+                renderResumeForHeadlessCapture(dados);
+            }
             if (cartaApresentacao) {
                 try {
                     cartaPdfDataUri = gerarCartaApresentacao(dados);
@@ -7181,6 +7350,14 @@
                 } catch (e) {
                     console.error('Erro ao gerar checklist de entrevista:', e);
                 }
+            }
+            // Produto "carta-avulsa" não passa pelo screenshot nativo do
+            // Puppeteer (isso é só pro currículo, ver renderResumeForHeadlessCapture
+            // acima) — o bot precisa de um sinal próprio pra saber que já pode
+            // ler cartaPdfDataUri, já que __WCV_RENDER_DONE__ nunca é setado
+            // nesse fluxo (ver cvwFinalizarPdfCurriculo).
+            if (plano === 'carta-avulsa' && window.__WCV_HEADLESS__) {
+                window.__WCV_CARTA_READY__ = true;
             }
         }
     </script>
@@ -8673,9 +8850,12 @@
             }
 
             // Hookar na função selecionarPlano para mostrar a barra quando o formulário aparecer
+            // — não se aplica à "carta-avulsa", que tem seu próprio formulário
+            // leve (campos f-* dessa barra não existem lá, ficaria travada em 0%).
             const _selOriginal = window.selecionarPlano;
             window.selecionarPlano = function (t) {
                 _selOriginal(t);
+                if (t === 'carta-avulsa') return;
                 setTimeout(iniciarMonitoramento, 400);
             };
 
@@ -8827,6 +9007,12 @@
             // ── MOSTRAR TELA DE COMPARTILHAMENTO ──
             window.mostrarCompartilhamento = function () {
                 document.getElementById('secao-formulario').style.display = 'none';
+                const shareDesc = document.getElementById('share-desc');
+                if (shareDesc) {
+                    shareDesc.innerHTML = plano === 'carta-avulsa'
+                        ? 'Compartilhe o site no seu <strong style="color:var(--laranja2)">Status do WhatsApp</strong> e ajude mais gente a conseguir uma carta de apresentação profissional. Após concluir, seu pagamento será liberado automaticamente!'
+                        : 'Compartilhe o site no seu <strong style="color:var(--laranja2)">Status do WhatsApp</strong> e ajude mais gente a conquistar um emprego com um currículo profissional. Após concluir, seu pagamento será liberado automaticamente!';
+                }
                 const sec = document.getElementById('secao-compartilhar');
                 sec.style.display = 'block';
                 setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
@@ -8999,6 +9185,12 @@
                 // Montar tela de pagamento (código original)
                 const p = planos[plano];
                 document.getElementById('pag-tag').textContent = p.nome;
+                const kicker = document.getElementById('pag-kicker');
+                if (kicker) kicker.textContent = plano === 'carta-avulsa'
+                    ? '🎉 Sua carta está pronta! Aqui está o seu investimento:'
+                    : '🎉 Seu currículo está pronto! Aqui está o seu investimento:';
+                const bumpCartaRow = document.getElementById('bump-carta-row');
+                if (bumpCartaRow) bumpCartaRow.style.display = plano === 'carta-avulsa' ? 'none' : '';
                 atualizarValorExibicao();
                 const notaDesconto = document.getElementById('pag-desconto-nota');
                 if (notaDesconto) notaDesconto.style.display = localStorage.getItem('cvw_ref_code') ? 'block' : 'none';
@@ -9174,8 +9366,16 @@
             // api/check-payment.js, que devolve esses dados de volta ao site
             // mesmo que o localStorage também tenha sido perdido (ex: cliente
             // voltou em outro aparelho/navegador).
-            const chkCarta = document.getElementById('chk-carta');
-            cartaApresentacao = Boolean(chkCarta && chkCarta.checked);
+            // No produto avulso "carta-avulsa" a carta É o produto, não um
+            // bump opcional — o checkbox #chk-carta fica escondido nesse
+            // fluxo (ver irParaPagamento), então não dá pra confiar no
+            // .checked dele aqui.
+            if (plano === 'carta-avulsa') {
+                cartaApresentacao = true;
+            } else {
+                const chkCarta = document.getElementById('chk-carta');
+                cartaApresentacao = Boolean(chkCarta && chkCarta.checked);
+            }
             const chkMensagem = document.getElementById('chk-mensagem');
             mensagemVagas = Boolean(chkMensagem && chkMensagem.checked);
             const chkChecklist = document.getElementById('chk-checklist');

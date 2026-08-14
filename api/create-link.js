@@ -17,6 +17,8 @@ function apenasDigitos(valor) {
 const PLANOS = {
   basico: { cents: 990, description: 'Currículo Básico - WCurrículos' },
   premium: { cents: 1490, description: 'Currículo Premium - WCurrículos' },
+  estagio: { cents: 1290, description: 'Currículo Estágio - WCurrículos' },
+  'carta-avulsa': { cents: 790, description: 'Carta de Apresentação avulsa - WCurrículos' },
 };
 
 // Order bump opcional (tela de pagamento): carta de apresentação
@@ -69,7 +71,9 @@ module.exports = async (req, res) => {
     : item.cents;
 
   const items = [{ quantity: 1, price: precoComDesconto, description: item.description }];
-  if (cartaApresentacao) {
+  // Na "carta-avulsa" a carta É o produto (preço já embutido em PLANOS
+  // acima) — não cobrar o order bump de novo por cima.
+  if (cartaApresentacao && plano !== 'carta-avulsa') {
     items.push({ quantity: 1, price: CARTA_APRESENTACAO.cents, description: CARTA_APRESENTACAO.description });
   }
   if (mensagemVagas) {
