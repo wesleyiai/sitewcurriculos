@@ -13,16 +13,16 @@
     </script>
     <meta property="og:title" content="WCurrículos – Currículo Profissional via WhatsApp">
     <meta property="og:description"
-        content="Mais de 5.000 clientes satisfeitos! Currículo profissional em PDF entregue direto no seu WhatsApp. A partir de R$ 9,90.">
+        content="Mais de 5.000 clientes satisfeitos! Currículo profissional em PDF entregue direto no seu WhatsApp. A partir de R$ 7,90.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sitewcurriculos.vercel.app/">
     <meta property="og:image" content="https://sitewcurriculos.vercel.app/images/instagram-post.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="WCurrículos – Currículo Profissional">
     <meta name="twitter:description"
-        content="Mais de 5.000 clientes! Currículo em PDF via WhatsApp a partir de R$ 9,90.">
+        content="Mais de 5.000 clientes! Currículo em PDF via WhatsApp a partir de R$ 7,90.">
     <meta name="description"
-        content="Currículo profissional em PDF entregue direto no seu WhatsApp. Mais de 5.000 clientes satisfeitos. A partir de R$ 9,90.">
+        content="Currículo profissional em PDF entregue direto no seu WhatsApp. Mais de 5.000 clientes satisfeitos. A partir de R$ 7,90.">
     <meta name="keywords"
         content="currículo profissional, currículo whatsapp, fazer currículo, currículo pdf, wcurriculos">
     <meta name="theme-color" content="#0D1F3C">
@@ -162,6 +162,11 @@
             align-items: center;
             gap: 14px;
             text-decoration: none;
+            transition: .2s;
+        }
+
+        .nav-logo:hover {
+            transform: translateY(-1px);
         }
 
         .nav-logo img {
@@ -169,7 +174,12 @@
             height: 44px;
             border-radius: 10px;
             object-fit: cover;
-            box-shadow: 0 0 16px rgba(255, 122, 47, .4);
+            box-shadow: 0 0 0 1.5px rgba(255, 122, 47, .55), 0 0 18px rgba(255, 122, 47, .45);
+            transition: .2s;
+        }
+
+        .nav-logo:hover img {
+            box-shadow: 0 0 0 1.5px rgba(255, 122, 47, .85), 0 0 22px rgba(255, 122, 47, .65);
         }
 
         .nav-brand .brand-main {
@@ -295,24 +305,36 @@
             position: relative;
             display: inline-block;
             margin-bottom: 36px;
+            animation: heroLogoFloat 4.5s ease-in-out infinite;
         }
 
         .hero-logo-ring::before {
             content: '';
             position: absolute;
-            inset: -16px;
-            border-radius: 32px;
-            background: linear-gradient(135deg, rgba(255, 122, 47, .25), rgba(36, 86, 164, .25));
-            filter: blur(24px);
+            inset: -20px;
+            border-radius: 36px;
+            background: conic-gradient(from 0deg, var(--laranja2), var(--gold), var(--azul3), var(--laranja2));
+            filter: blur(26px);
             z-index: -1;
-            animation: glowPulse 3s ease-in-out infinite;
+            opacity: .75;
+            animation: glowPulse 3s ease-in-out infinite, glowSpin 8s linear infinite;
+        }
+
+        .hero-logo-ring::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 26px;
+            background: conic-gradient(from 0deg, var(--laranja2), var(--gold), var(--azul3), var(--laranja2));
+            z-index: -1;
+            animation: glowSpin 8s linear infinite;
         }
 
         @keyframes glowPulse {
 
             0%,
             100% {
-                opacity: .6
+                opacity: .55
             }
 
             50% {
@@ -320,12 +342,65 @@
             }
         }
 
+        @keyframes glowSpin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes heroLogoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
         .hero-logo {
-            width: 128px;
-            height: 128px;
+            position: relative;
+            width: 140px;
+            height: 140px;
             border-radius: 24px;
             object-fit: cover;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 20px 60px rgba(0, 0, 0, .5);
+            display: block;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 20px 60px rgba(0, 0, 0, .55);
+            overflow: hidden;
+        }
+
+        .hero-logo-shine {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-logo-shine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+            transform: rotate(20deg);
+            animation: heroLogoShine 3.2s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes heroLogoShine {
+            0% {
+                left: -60%
+            }
+
+            35%,
+            100% {
+                left: 130%
+            }
         }
 
         .hero-badge {
@@ -3429,13 +3504,27 @@
             }
 
             .hero-logo {
-                width: 96px;
-                height: 96px;
+                width: 104px;
+                height: 104px;
+                border-radius: 18px;
+            }
+
+            .hero-logo-shine {
                 border-radius: 18px;
             }
 
             .hero-logo-ring {
-                margin-bottom: 24px;
+                margin-bottom: 22px;
+            }
+
+            .hero-logo-ring::before {
+                inset: -14px;
+                filter: blur(18px);
+            }
+
+            .hero-logo-ring::after {
+                inset: -2px;
+                border-radius: 20px;
             }
 
             .hero h1 {
@@ -5310,6 +5399,194 @@
         @media (max-width: 480px) {
             .cta-afiliados-topo { font-size: 0.8rem; padding: 10px 12px; }
         }
+
+        /* ===== Formulário passo a passo (aparece uma seção por vez) ===== */
+        #secao-formulario.stepper .fcard.stp-oculto,
+        #secao-formulario.stepper .fcard.stp-fora,
+        #secao-formulario.stepper #btn-pagar,
+        #secao-formulario.stepper #rp-wrap { display: none !important; }
+        #secao-formulario.stepper .fcard {
+            animation: stp-entra .32s cubic-bezier(.22,1,.36,1) both;
+        }
+        @keyframes stp-entra {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .stp-nav {
+            display: flex; align-items: center; gap: 12px;
+            margin-top: 4px;
+        }
+        .stp-nav .stp-voltar {
+            flex: 0 0 auto;
+            padding: 14px 18px; border-radius: 14px;
+            background: #fff; color: var(--azul);
+            border: 1.5px solid var(--borda);
+            font-family: inherit; font-size: .95rem; font-weight: 800; cursor: pointer;
+            transition: .2s;
+        }
+        .stp-nav .stp-voltar:disabled { opacity: .38; cursor: default; }
+        .stp-nav .stp-voltar:not(:disabled):active { transform: translateY(1px); }
+        .stp-nav .stp-prox {
+            flex: 1 1 auto;
+            padding: 16px 18px; border-radius: 14px; border: none;
+            background: linear-gradient(135deg, var(--laranja), var(--laranja2));
+            color: #fff; font-family: inherit; font-size: 1.02rem; font-weight: 800; cursor: pointer;
+            box-shadow: 0 8px 28px rgba(232,98,26,.32);
+            transition: .2s;
+        }
+        .stp-nav .stp-prox:active { transform: translateY(1px); }
+        .stp-meta {
+            display: flex; flex-direction: column; gap: 7px;
+            margin: 22px 0 16px;
+        }
+        .stp-meta__label {
+            font-size: .82rem; font-weight: 800; color: var(--azul);
+            letter-spacing: .01em; display: flex; justify-content: space-between; align-items: baseline;
+        }
+        .stp-meta__label small { font-weight: 700; color: var(--sub); font-size: .74rem; }
+        .stp-bar { height: 7px; border-radius: 99px; background: rgba(13,31,60,.09); overflow: hidden; }
+        .stp-bar__fill {
+            height: 100%; border-radius: 99px;
+            background: linear-gradient(90deg, var(--laranja), var(--laranja2));
+            width: 0%; transition: width .35s cubic-bezier(.22,1,.36,1);
+        }
+        .fg.stp-erro input, .fg.stp-erro textarea,
+        .escol-block.stp-erro .escol-opts, .stp-erro .radio-grid {
+            outline: 2px solid #e0463c; outline-offset: 2px; border-radius: 10px;
+        }
+        @keyframes stp-shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+        .stp-shake { animation: stp-shake .4s; }
+        @media (max-width: 480px) {
+            #secao-formulario.stepper .fcard { padding: 22px 18px; }
+            .stp-nav { flex-wrap: wrap; }
+            .stp-nav .stp-voltar { order: 2; flex: 1 1 auto; }
+            .stp-nav .stp-prox { order: 1; flex: 1 1 100%; }
+        }
+
+        /* ══════════════════════════════════════════════════════════════════
+           FUNDO AMBIENTE + HERO PREMIUM (2026-08-29) — foco em celular.
+           Só CSS + 1 <div class="wcv-fx"> logo após <body>. Nenhum canvas
+           novo, nenhum JS de lógica tocado. Leve pra GPU (blobs com blur +
+           transform/opacity), respeita prefers-reduced-motion, pointer-
+           events:none, sem scroll horizontal (body já tem overflow-x:hidden).
+           ══════════════════════════════════════════════════════════════════ */
+        .wcv-fx {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(rgba(13, 31, 60, .045) 1px, transparent 1px) 0 0 / 30px 30px,
+                radial-gradient(1000px 640px at 6% -12%, rgba(36, 86, 164, .12), transparent 60%),
+                radial-gradient(820px 560px at 100% 2%, rgba(232, 98, 26, .06), transparent 60%),
+                var(--cinza);
+        }
+        /* aurora de cima que "respira" — dá vida ao off-white sem atrapalhar leitura */
+        .wcv-fx::before {
+            content: "";
+            position: absolute;
+            top: -28vh;
+            left: 50%;
+            width: 108vh;
+            height: 108vh;
+            margin-left: -54vh;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg,
+                rgba(36, 86, 164, .18),
+                rgba(255, 122, 47, .12),
+                rgba(245, 166, 35, .09),
+                rgba(36, 86, 164, .18));
+            filter: blur(74px);
+            opacity: .7;
+            will-change: transform;
+            animation: wcv-aurora 60s linear infinite;
+        }
+        @keyframes wcv-aurora { to { transform: rotate(360deg); } }
+        /* segunda aurora, mais embaixo, girando ao contrário — cobre o miolo da página */
+        .wcv-fx::after {
+            content: "";
+            position: absolute;
+            bottom: -32vh;
+            left: 50%;
+            width: 120vh;
+            height: 120vh;
+            margin-left: -60vh;
+            border-radius: 50%;
+            background: conic-gradient(from 90deg,
+                rgba(255, 122, 47, .10),
+                rgba(36, 86, 164, .14),
+                rgba(245, 166, 35, .07),
+                rgba(255, 122, 47, .10));
+            filter: blur(84px);
+            opacity: .6;
+            will-change: transform;
+            animation: wcv-aurora 84s linear infinite reverse;
+        }
+
+        /* ── HERO: aurora giratória + facho de varredura por cima do que já existe ── */
+        .hero-glow {
+            animation: wcv-hero-glow 24s ease-in-out infinite alternate;
+        }
+        @keyframes wcv-hero-glow {
+            from { transform: scale(1) rotate(0deg); opacity: 1; }
+            to   { transform: scale(1.13) rotate(7deg); opacity: .82; }
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -45% -12% auto -12%;
+            height: 92%;
+            z-index: 0;
+            pointer-events: none;
+            background: conic-gradient(from 180deg at 50% 0%,
+                transparent 0deg,
+                rgba(36, 86, 164, .30) 42deg,
+                rgba(255, 122, 47, .15) 92deg,
+                transparent 145deg,
+                transparent 360deg);
+            filter: blur(44px);
+            animation: wcv-aurora 42s linear infinite;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 150px;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(to bottom,
+                transparent,
+                rgba(130, 185, 255, .045) 45%,
+                rgba(160, 205, 255, .09) 50%,
+                rgba(130, 185, 255, .045) 55%,
+                transparent);
+            mix-blend-mode: screen;
+            animation: wcv-hero-scan 11s cubic-bezier(.6, 0, .4, 1) infinite;
+        }
+        @keyframes wcv-hero-scan {
+            0%, 10%   { transform: translateY(-170px); opacity: 0; }
+            18%       { opacity: 1; }
+            55%       { opacity: 1; }
+            70%, 100% { transform: translateY(98vh); opacity: 0; }
+        }
+
+        @media (max-width: 640px) {
+            .wcv-fx::before { width: 86vh; height: 86vh; margin-left: -43vh; filter: blur(56px); }
+            .wcv-fx::after  { width: 96vh; height: 96vh; margin-left: -48vh; filter: blur(64px); }
+            .hero::before { filter: blur(34px); inset: -40% -14% auto -14%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .wcv-fx::before,
+            .wcv-fx::after,
+            .hero-glow,
+            .hero::before,
+            .hero::after { animation: none !important; }
+            .hero::after { display: none; }
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script type="application/ld+json">
@@ -5398,14 +5675,14 @@
                 {
                     "@type": "Offer",
                     "name": "Básico sem Foto",
-                    "price": "9.90",
+                    "price": "7.90",
                     "priceCurrency": "BRL",
                     "description": "Currículo profissional completo em PDF, pronto em menos de 5 minutos e entregue via WhatsApp."
                 },
                 {
                     "@type": "Offer",
                     "name": "Premium com Foto",
-                    "price": "14.90",
+                    "price": "11.90",
                     "priceCurrency": "BRL",
                     "description": "Currículo profissional moderno com foto tratada por IA, layout premium exclusivo e eBook bônus, pronto em menos de 5 minutos e entregue via WhatsApp."
                 }
@@ -5416,6 +5693,8 @@
 </head>
 
 <body>
+
+    <div class="wcv-fx" aria-hidden="true"></div>
 
     <script>
         // ══ SISTEMA DE INDICAÇÃO — captura o ?ref= o quanto antes ══
@@ -5536,21 +5815,6 @@
 
     <!-- TOPBAR -->
 
-    <!-- BOTÃO FLUTUANTE WHATSAPP -->
-    <div class="wpp-float">
-        <div class="wpp-float-tooltip">💬 Tire suas dúvidas agora!</div>
-        <a href="https://wa.me/5579991118177?text=Olá%2C%20WCurrículos!%20Tenho%20uma%20dúvida%20sobre%20o%20currículo."
-            target="_blank" class="wpp-float-btn">
-            <div class="wpp-float-badge">1</div>
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
-                <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                <path
-                    d="M11.998 0C5.373 0 0 5.373 0 11.998c0 2.117.554 4.099 1.523 5.82L.057 23.521l5.83-1.527A11.95 11.95 0 0 0 12 24c6.625 0 12-5.373 12-12 0-6.626-5.375-12.002-12.002-12.002z" />
-            </svg>
-        </a>
-    </div>
-
 
     <!-- CURSOR PERSONALIZADO -->
     <div class="cursor-dot" id="cursor-dot"></div>
@@ -5572,8 +5836,6 @@
         </a>
         <div class="nav-links">
             <a href="#planos">Planos</a>
-            <a href="#faq">FAQ</a>
-            <a href="#vitrine">Vitrine</a>
         </div>
         <div class="nav-right">
             <a href="#planos" class="nav-cta">Começar agora →</a>
@@ -5589,12 +5851,13 @@
         <div class="hero-content">
             <div class="hero-logo-ring">
                 <img id="hero-logo" src="images/logo.png" alt="WCurrículos" class="hero-logo">
+                <div class="hero-logo-shine"></div>
             </div>
             <div class="hero-badge"><span class="dot"></span> Entrega rápida via WhatsApp</div>
-            <h1>A vaga dos seus sonhos<br>começa com um<br><span class="grad typewriter-wrap"><span
+            <h1>Currículo profissional<br><span class="grad typewriter-wrap"><span
                         class="typewriter-text" id="typewriter-el"></span><span class="typewriter-cursor"></span></span>
             </h1>
-            <div class="hero-frase">"Seu próximo emprego começa com um currículo profissional."</div>
+            <div class="hero-frase">"O primeiro passo pra sua próxima entrevista."</div>
             <div class="hero-btns">
                 <a href="#planos" class="btn-main"><svg class="ico"><use href="#i-rocket"></use></svg> Quero meu currículo agora</a>
                 <a href="#como-funciona" class="btn-sec">Como funciona →</a>
@@ -5613,63 +5876,6 @@
                     <div class="lbl">Profissional</div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- VITRINE LOCAL -->
-    <section class="section vitrine-section" id="vitrine">
-        <div style="text-align:center;margin-bottom:40px">
-            <div class="eyebrow">Parceiros da região</div>
-            <h2 class="s-title">🏪 Vitrine Local</h2>
-            <p class="s-sub">Negócios de confiança, recomendados pelo WCurrículos.</p>
-        </div>
-        <div class="vitrine-grid">
-            <a class="vitrine-card" href="https://comprasvendas.vercel.app/" target="_blank" rel="noopener">
-                <img class="vitrine-card-logo" src="images/vitrine-compras-vendas.png"
-                    alt="Grupo Compras e Vendas - Sertão">
-                <div class="vitrine-card-nome">Grupo Compras e Vendas</div>
-                <div class="vitrine-card-desc">O maior grupo de compras e vendas do Sertão, direto no WhatsApp.</div>
-                <span class="vitrine-card-btn vitrine-btn-site">Conhecer →</span>
-            </a>
-
-            <a class="vitrine-card" href="https://instagram.com/cl.naildesigner" target="_blank" rel="noopener">
-                <img class="vitrine-card-logo" src="images/vitrine-cl-naildesigner.jpeg"
-                    alt="CL Nail Designer - Clesia Lima">
-                <div class="vitrine-card-nome">CL Nail Designer</div>
-                <div class="vitrine-card-desc">Unhas que expressam sua essência.</div>
-                <span class="vitrine-card-btn vitrine-btn-ig">Seguir →</span>
-            </a>
-
-            <a class="vitrine-card" href="https://instagram.com/arymanicure10" target="_blank" rel="noopener">
-                <img class="vitrine-card-logo" src="images/vitrine-aryana-manicure.jpeg"
-                    alt="Aryana Santiago - Manicure e Pedicure">
-                <div class="vitrine-card-nome">Aryana Santiago</div>
-                <div class="vitrine-card-desc">Manicure e pedicure com capricho e cuidado.</div>
-                <span class="vitrine-card-btn vitrine-btn-ig">Seguir →</span>
-            </a>
-
-            <a class="vitrine-card vitrine-card-ghost"
-                href="https://wa.me/5579991118177?text=Ol%C3%A1!%20Quero%20anunciar%20meu%20neg%C3%B3cio%20na%20Vitrine%20do%20WCurr%C3%ADculos%20%F0%9F%9A%80"
-                target="_blank" rel="noopener">
-                <div class="vitrine-ghost-icon">+</div>
-                <div class="vitrine-card-nome">Seu negócio aqui</div>
-                <div class="vitrine-card-desc">Ainda restam poucas vagas nessa primeira turma de parceiros.</div>
-            </a>
-        </div>
-        <div class="vitrine-cta-wrap">
-            <div class="vitrine-cta-title">📢 Quer anunciar seu negócio aqui?</div>
-            <p class="vitrine-cta-desc">Alcance quem já está em busca de oportunidades e serviços na região.</p>
-            <a class="vitrine-cta-btn"
-                href="https://wa.me/5579991118177?text=Ol%C3%A1!%20Quero%20anunciar%20meu%20neg%C3%B3cio%20na%20Vitrine%20do%20WCurr%C3%ADculos%20%F0%9F%9A%80"
-                target="_blank" rel="noopener">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                    <path
-                        d="M11.998 0C5.373 0 0 5.373 0 11.998c0 2.117.554 4.099 1.523 5.82L.057 23.521l5.83-1.527A11.95 11.95 0 0 0 12 24c6.625 0 12-5.373 12-12 0-6.626-5.375-12.002-12.002-12.002z" />
-                </svg>
-                Quero anunciar meu negócio
-            </a>
         </div>
     </section>
 
@@ -5721,22 +5927,6 @@
     </section>
 
 
-    <!-- GARANTIA -->
-    <div class="garantia-bar">
-        <div class="garantia-inner">
-            <h3><svg class="ico"><use href="#i-shield"></use></svg> Você está em boas mãos</h3>
-            <p>Mais de 5.000 currículos entregues com qualidade e satisfação. Nosso compromisso é com o seu sucesso
-                profissional.</p>
-            <div class="garantia-items">
-                <div class="g-item"><span class="g-icon"><svg class="ico"><use href="#i-check"></use></svg></span> PDF de alta qualidade</div>
-                <div class="g-item"><span class="g-icon"><svg class="ico"><use href="#i-bolt"></use></svg></span> Pronto em menos de 5 minutos</div>
-                <div class="g-item"><span class="g-icon"><svg class="ico"><use href="#i-chat"></use></svg></span> Suporte via WhatsApp</div>
-                <div class="g-item"><span class="g-icon"><svg class="ico"><use href="#i-lock"></use></svg></span> Dados 100% seguros</div>
-            </div>
-        </div>
-    </div>
-
-
     <!-- PLANOS -->
     <section class="section" id="planos" style="background:var(--cinza)">
         <div style="text-align:center">
@@ -5750,7 +5940,7 @@
                 <div class="p-ico"><svg class="ico"><use href="#i-document"></use></svg></div>
                 <div class="ph-title">Básico sem Foto</div>
                 <div class="pdesc">Ideal para quem quer praticidade</div>
-                <div class="preco-lock"><svg class="ico"><use href="#i-lock"></use></svg>Investimento revelado ao final</div>
+                <div class="preco"><sup>R$</sup>&nbsp;7<sub>,90</sub></div>
                 <ul>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Currículo profissional completo</li>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Organização das informações</li>
@@ -5768,7 +5958,7 @@
                 <div class="p-ico"><svg class="ico"><use href="#i-crown"></use></svg></div>
                 <div class="ph-title">Premium com Foto</div>
                 <div class="pdesc">Destaque-se com visual moderno</div>
-                <div class="preco-lock"><svg class="ico"><use href="#i-lock"></use></svg>Investimento revelado ao final</div>
+                <div class="preco"><sup>R$</sup>&nbsp;11<sub>,90</sub></div>
                 <ul>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Currículo profissional e moderno</li>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Foto tratada com IA</li>
@@ -5796,7 +5986,7 @@
                 <div class="p-ico"><svg class="ico"><use href="#i-grad-cap"></use></svg></div>
                 <div class="ph-title">Currículo para Estágio</div>
                 <div class="pdesc">Feito pra quem está começando a carreira</div>
-                <div class="preco-lock"><svg class="ico"><use href="#i-lock"></use></svg>Investimento revelado ao final</div>
+                <div class="preco"><sup>R$</sup>&nbsp;9<sub>,90</sub></div>
                 <ul>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Layout exclusivo e moderno</li>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Você escolhe: com ou sem foto</li>
@@ -5813,7 +6003,7 @@
                 <div class="p-ico"><svg class="ico"><use href="#i-mail"></use></svg></div>
                 <div class="ph-title">Carta de Apresentação</div>
                 <div class="pdesc">Pra quem já tem currículo e só precisa da carta</div>
-                <div class="preco-lock"><svg class="ico"><use href="#i-lock"></use></svg>Investimento revelado ao final</div>
+                <div class="preco"><sup>R$</sup>&nbsp;5<sub>,90</sub></div>
                 <ul>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Carta personalizada com seus dados</li>
                     <li><svg class="ico li-check"><use href="#i-check"></use></svg>Pronta pra enviar junto do currículo nas vagas</li>
@@ -5823,48 +6013,6 @@
                 </ul>
                 <div class="plano-garantia"><svg class="ico"><use href="#i-shield"></use></svg> Carta pronta em minutos, sem espera</div>
                 <button class="btn-pl">Selecionar este plano</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- INSTAGRAM -->
-    <section class="ig-section">
-        <div class="ig-content ig-flex">
-            <div class="ig-photo-frame">
-                <img src="images/instagram-post.jpg" loading="lazy" decoding="async" alt="WCurrículos Instagram">
-            </div>
-            <div class="ig-text">
-                <div class="ig-count">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M9 2a1 1 0 00-.8.4L7 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2h-3l-1.2-1.6A1 1 0 0015 2H9zm3 6a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z" />
-                    </svg>
-                    Presença Digital
-                </div>
-                <h2>Mais de <span class="ig-highlight">16 mil pessoas</span> já confiam na WCurrículos</h2>
-                <p>Somos referência em currículos profissionais nas redes sociais. Acompanhe nosso perfil para
-                    receber dicas de emprego, modelos de currículo e conteúdo exclusivo!</p>
-                <div class="ig-stats">
-                    <div class="ig-stat">
-                        <div class="ig-stat-num">210</div>
-                        <div class="ig-stat-lbl">Posts</div>
-                    </div>
-                    <div class="ig-stat">
-                        <div class="ig-stat-num accent">16,2 mil</div>
-                        <div class="ig-stat-lbl">Seguidores</div>
-                    </div>
-                    <div class="ig-stat">
-                        <div class="ig-stat-num">7.113</div>
-                        <div class="ig-stat-lbl">Seguindo</div>
-                    </div>
-                </div>
-                <a href="https://www.instagram.com/wcurriculos" target="_blank" class="btn-seguir">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#833ab4">
-                        <path
-                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                    </svg>
-                    Seguir @wcurriculos
-                </a>
             </div>
         </div>
     </section>
@@ -5892,37 +6040,13 @@
         </div>
         <div class="form-wrap">
 
-            <!-- BARRA DE PROGRESSO -->
-            <div class="progress-bar-wrap" id="progress-wrap">
-                <div style="display:flex;align-items:center;gap:16px;">
-                    <div class="progress-steps" style="flex:1;">
-                        <div class="prog-step concluido" id="prog-1">
-                            <div class="prog-circle">✓</div>
-                            <div class="prog-lbl">Plano</div>
-                        </div>
-                        <div class="prog-step ativo" id="prog-2">
-                            <div class="prog-circle">2</div>
-                            <div class="prog-lbl">Dados</div>
-                        </div>
-                        <div class="prog-step" id="prog-3">
-                            <div class="prog-circle">3</div>
-                            <div class="prog-lbl">Pagamento</div>
-                        </div>
-                        <div class="prog-step" id="prog-4">
-                            <div class="prog-circle">4</div>
-                            <div class="prog-lbl">Concluído</div>
-                        </div>
-                    </div>
-                    <div class="prog-pct" id="prog-pct">25%</div>
-                </div>
-            </div>
 
             <div class="form-plano-bar">
                 <div>
                     <div class="pl-label">Plano selecionado</div>
                     <div class="pl-nome" id="form-pl-nome">—</div>
                 </div>
-                <div class="pl-val pl-locked" id="form-pl-val"><svg class="ico"><use href="#i-lock"></use></svg>Revelado ao final</div>
+                <div class="pl-val" id="form-pl-val">—</div>
             </div>
 
             <div class="fcard">
@@ -6444,35 +6568,6 @@
                 </svg>
                 Falar com WCurrículos no WhatsApp
             </a>
-            <div id="indicacao-wrap" style="display:none;margin-top:20px;">
-                <div
-                    style="background:linear-gradient(135deg,#0D1F3C,#16294f);border:1px solid rgba(255,122,47,.35);border-radius:16px;padding:24px 28px;">
-                    <div style="font-size:2rem;margin-bottom:8px;">🎁</div>
-                    <div style="font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:6px;">
-                        Indique e ganhe 20%</div>
-                    <div style="font-size:.88rem;color:rgba(255,255,255,.65);margin-bottom:16px;">Compartilhe seu link:
-                        seu amigo ganha 20% de desconto, e na sua próxima compra você também ganha.</div>
-                    <div id="indicacao-link"
-                        style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.82rem;color:#fff;word-break:break-all;user-select:all;">
-                    </div>
-                    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-                        <button onclick="copiarLinkIndicacao()"
-                            style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:12px 20px;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;transition:.2s;">
-                            🔗 Copiar link
-                        </button>
-                        <a id="indicacao-wpp" href="#" target="_blank"
-                            style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:12px 20px;border-radius:10px;font-size:.88rem;font-weight:700;text-decoration:none;transition:.2s;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                                <path
-                                    d="M11.998 0C5.373 0 0 5.373 0 11.998c0 2.117.554 4.099 1.523 5.82L.057 23.521l5.83-1.527A11.95 11.95 0 0 0 12 24c6.625 0 12-5.373 12-12 0-6.626-5.375-12.002-12.002-12.002z" />
-                            </svg>
-                            Compartilhar no WhatsApp
-                        </a>
-                    </div>
-                </div>
-            </div>
             <div id="ebook-bonus-wrap" style="display:none;margin-top:20px;">
                 <div
                     style="background:linear-gradient(135deg,#1a0800,#3d1500);border:1px solid rgba(255,122,47,.4);border-radius:16px;padding:24px 28px;margin-bottom:16px;">
@@ -6491,191 +6586,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-
-
-    <!-- BARRAS DE HABILIDADE -->
-    <section class="section stats-bar-section">
-        <div style="text-align:center">
-            <div class="eyebrow">Nossos números</div>
-            <h2 class="s-title">Por que escolher a WCurrículos?</h2>
-            <p class="s-sub">Resultados reais de quem já investiu em um currículo profissional.</p>
-        </div>
-        <div class="bars-grid">
-            <div class="bar-item reveal">
-                <div class="bar-label"><span>📈 Taxa de clientes que conseguiram entrevistas</span><strong
-                        id="pct-1">0%</strong></div>
-                <div class="bar-track">
-                    <div class="bar-fill" data-width="94" id="bar-1"></div>
-                </div>
-            </div>
-            <div class="bar-item reveal delay-1">
-                <div class="bar-label"><span>⭐ Índice de satisfação dos clientes</span><strong id="pct-2">0%</strong>
-                </div>
-                <div class="bar-track">
-                    <div class="bar-fill" data-width="98" id="bar-2"></div>
-                </div>
-            </div>
-            <div class="bar-item reveal delay-2">
-                <div class="bar-label"><span>⚡ Entregas realizadas no prazo</span><strong id="pct-3">0%</strong></div>
-                <div class="bar-track">
-                    <div class="bar-fill" data-width="99" id="bar-3"></div>
-                </div>
-            </div>
-            <div class="bar-item reveal delay-3">
-                <div class="bar-label"><span>🔄 Clientes que voltam para atualizar o currículo</span><strong
-                        id="pct-4">0%</strong></div>
-                <div class="bar-track">
-                    <div class="bar-fill" data-width="72" id="bar-4"></div>
-                </div>
-            </div>
-            <div class="bar-item reveal delay-4">
-                <div class="bar-label"><span>📲 Atendimentos respondidos em menos de 1 hora</span><strong
-                        id="pct-5">0%</strong></div>
-                <div class="bar-track">
-                    <div class="bar-fill" data-width="89" id="bar-5"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section faq-section" id="faq">
-        <div style="text-align:center">
-            <div class="eyebrow">Dúvidas frequentes</div>
-            <h2 class="s-title">Perguntas Frequentes</h2>
-            <p class="s-sub">Respondemos as principais dúvidas antes de você comprar.</p>
-        </div>
-        <div class="faq-grid">
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-q">
-                    <span class="faq-q-text">⏱️ Em quanto tempo recebo meu currículo?</span>
-                    <div class="faq-icon">+</div>
-                </div>
-                <div class="faq-a">Seu currículo fica pronto em <strong>menos de 5 minutos</strong> após a
-                    confirmação do pagamento — o PDF é gerado automaticamente e liberado na hora, com confirmação
-                    também pelo seu WhatsApp.</div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-q">
-                    <span class="faq-q-text">📸 Como envio minha foto para o plano Premium?</span>
-                    <div class="faq-icon">+</div>
-                </div>
-                <div class="faq-a">Você envia sua foto diretamente pelo formulário do site. Use uma foto de rosto com
-                    boa iluminação, preferencialmente fundo neutro. Nossa equipe trata a foto profissionalmente antes de
-                    inserir no currículo.</div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-q">
-                    <span class="faq-q-text">🔄 Posso pedir alterações no currículo?</span>
-                    <div class="faq-icon">+</div>
-                </div>
-                <div class="faq-a">O currículo é gerado automaticamente em <strong>PDF</strong> a partir dos dados que
-                    você preenche no formulário, por isso o arquivo <strong>não é editável</strong> depois de pronto.
-                    Revise com atenção suas informações antes de finalizar o pagamento — qualquer dúvida, estamos à
-                    disposição no WhatsApp.</div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-q">
-                    <span class="faq-q-text">💳 Como funciona o pagamento?</span>
-                    <div class="faq-icon">+</div>
-                </div>
-                <div class="faq-a">O pagamento é feito via <strong>Pix ou cartão</strong>, em um checkout seguro. Assim
-                    que o pagamento é confirmado automaticamente, seu currículo é gerado e enviado na hora.</div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-q">
-                    <span class="faq-q-text">📄 Em qual formato recebo o currículo?</span>
-                    <div class="faq-icon">+</div>
-                </div>
-                <div class="faq-a">Você recebe o currículo em <strong>PDF de alta qualidade</strong>, pronto para enviar
-                    em vagas de emprego online, imprimir ou compartilhar por qualquer aplicativo.</div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-q">
-                    <span class="faq-q-text">🤔 Nunca trabalhei, posso fazer currículo?</span>
-                    <div class="faq-icon">+</div>
-                </div>
-                <div class="faq-a">Com certeza! Montamos currículos para <strong>primeiro emprego</strong> também.
-                    Destacamos suas qualidades, cursos, escolaridade e habilidades de forma profissional para chamar a
-                    atenção dos recrutadores.</div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-q">
-                    <span class="faq-q-text">🔒 Meus dados estão seguros?</span>
-                    <div class="faq-icon">+</div>
-                </div>
-                <div class="faq-a">Sim! Seus dados são usados <strong>exclusivamente</strong> para montar seu currículo
-                    e nunca são compartilhados com terceiros. Trabalhamos com total respeito à sua privacidade.</div>
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <div class="f-logo">W<em>Currículos</em></div>
-                    <p>Currículos profissionais entregues via WhatsApp. Mais de 5.000 clientes satisfeitos em todo o
-                        Brasil.</p>
-                    <div class="footer-social">
-                        <a href="https://www.instagram.com/wcurriculos" target="_blank" class="f-social-btn ig">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                            </svg>
-                            @wcurriculos
-                        </a>
-                        <a href="https://wa.me/5579991118177" target="_blank" class="f-social-btn wpp">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                                <path
-                                    d="M11.998 0C5.373 0 0 5.373 0 11.998c0 2.117.554 4.099 1.523 5.82L.057 23.521l5.83-1.527A11.95 11.95 0 0 0 12 24c6.625 0 12-5.373 12-12 0-6.626-5.375-12.002-12.002-12.002z" />
-                            </svg>
-                            WhatsApp
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h4>Navegação</h4>
-                    <a href="#como-funciona">Como funciona</a>
-                    <a href="#planos">Planos e preços</a>
-                    <a href="/curriculo/">Guias de currículo</a>
-                    <a href="/afiliados.html">💰 Seja Afiliado</a>
-                    <a href="https://wa.me/5579991118177" target="_blank">Contato</a>
-                </div>
-                <div class="footer-links">
-                    <h4>Contato</h4>
-                    <a href="https://wa.me/5579991118177" target="_blank">📲 (79) 99111-8177</a>
-                    <a href="https://www.instagram.com/wcurriculos" target="_blank">📸 @wcurriculos</a>
-                    <a href="#planos">💼 Fazer meu currículo</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                © 2025 <strong style="color:#fff">WCurrículos</strong>. Todos os direitos reservados. Feito com ❤️ para
-                te ajudar a conseguir seu emprego.
-                <div class="footer-creator">
-                    <span class="fc-tag">&lt;/&gt;</span> Idealizado e desenvolvido por <strong style="color:#fff">Wesley Paulo</strong>
-                    <a href="https://www.instagram.com/wesleyiai" target="_blank" class="fc-ig">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                        @wesleyiai
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
 
     <!-- ══ CURRÍCULO PDF (OCULTO) — modelo único, com/sem foto conforme o plano ══ -->
     <div style="position:absolute;left:-9999px;top:-9999px;overflow:hidden;">
@@ -6811,10 +6721,10 @@
         let checklistEntrevista = false;
         let checklistPdfDataUri = null;
         const planos = {
-            basico: { nome: 'Básico sem Foto', preco: '9,90', temFoto: false },
-            premium: { nome: 'Premium com Foto', preco: '14,90', temFoto: true },
-            estagio: { nome: 'Currículo para Estágio', preco: '12,90', temFoto: null },
-            'carta-avulsa': { nome: 'Carta de Apresentação', preco: '7,90', temFoto: false }
+            basico: { nome: 'Básico sem Foto', preco: '7,90', temFoto: false },
+            premium: { nome: 'Premium com Foto', preco: '11,90', temFoto: true },
+            estagio: { nome: 'Currículo para Estágio', preco: '9,90', temFoto: null },
+            'carta-avulsa': { nome: 'Carta de Apresentação', preco: '5,90', temFoto: false }
         };
         // Substitui os ~7 lugares que antes comparavam `plano === 'premium'`
         // direto pra saber se tem foto — no plano Estágio isso não é fixo,
@@ -6878,6 +6788,7 @@
             }
             document.getElementById('secao-formulario-carta').style.display = 'none';
             document.getElementById('form-pl-nome').textContent = p.nome;
+            document.getElementById('form-pl-val').textContent = 'R$ ' + p.preco;
 
             if (t === 'estagio') {
                 // Foto e experiência são escolha do cliente nesse plano —
@@ -7271,7 +7182,6 @@
             document.getElementById('secao-pagamento').style.display = 'none';
             const s = document.getElementById('secao-sucesso');
             s.style.display = 'block';
-            popularLinkIndicacao();
             // Mostrar bônus eBook se for Premium
             if (plano === 'premium') {
                 const ebookWrap = document.getElementById('ebook-bonus-wrap');
@@ -7290,36 +7200,6 @@
             linkWhatsappSucesso = linkWpp;
         }
 
-        // ══ SISTEMA DE INDICAÇÃO — link pessoal na tela de sucesso ══
-        // O "código" de indicação é o próprio telefone do cliente (já
-        // coletado no formulário), sem gerar nada novo. Ver ?ref= em
-        // capturarIndicacao() (logo após <body>) e o desconto aplicado em
-        // api/create-link.js.
-        function popularLinkIndicacao() {
-            const telefone = (dados.tel || '').replace(/\D/g, '');
-            if (!telefone) return;
-            const linkIndicacao = `${window.location.origin}/?ref=${telefone}`;
-            const linkEl = document.getElementById('indicacao-link');
-            if (linkEl) linkEl.textContent = linkIndicacao;
-            const textoServico = plano === 'carta-avulsa' ? 'minha carta de apresentação' : 'meu currículo profissional';
-            const msg = encodeURIComponent(
-                `Acabei de fazer ${textoServico} na WCurrículos e recomendo! ` +
-                `Use meu link e ganhe 20% de desconto: ${linkIndicacao}`
-            );
-            const wppLink = document.getElementById('indicacao-wpp');
-            if (wppLink) wppLink.href = `https://wa.me/?text=${msg}`;
-            const wrap = document.getElementById('indicacao-wrap');
-            if (wrap) wrap.style.display = 'block';
-        }
-
-        function copiarLinkIndicacao() {
-            const linkEl = document.getElementById('indicacao-link');
-            if (!linkEl || !linkEl.textContent) return;
-            navigator.clipboard.writeText(linkEl.textContent).catch(() => {
-                console.warn('Não foi possível copiar automaticamente — o link já fica selecionável no texto.');
-            });
-        }
-
         // Equivalente a finalizarPedidoPago(), mas pro fluxo headless do bot
         // do WhatsApp (Puppeteer): gera os mesmos PDFs de carta/mensagem/
         // checklist (não usam html2canvas, então funcionam igual), mas troca
@@ -7327,7 +7207,7 @@
         // específico de UI de navegador (scroll, popup do wa.me, seção de
         // sucesso), que não fazem sentido numa página headless descartável.
         function finalizarPedidoPagoHeadless() {
-            if (plano !== 'carta-avulsa') {
+            if (plano !== 'carta-avulsa' && plano !== 'extras') {
                 renderResumeForHeadlessCapture(dados);
             }
             if (cartaApresentacao) {
@@ -7356,7 +7236,7 @@
             // acima) — o bot precisa de um sinal próprio pra saber que já pode
             // ler cartaPdfDataUri, já que __WCV_RENDER_DONE__ nunca é setado
             // nesse fluxo (ver cvwFinalizarPdfCurriculo).
-            if (plano === 'carta-avulsa' && window.__WCV_HEADLESS__) {
+            if ((plano === 'carta-avulsa' || plano === 'extras') && window.__WCV_HEADLESS__) {
                 window.__WCV_CARTA_READY__ = true;
             }
         }
@@ -8028,10 +7908,10 @@
             const el = document.getElementById('typewriter-el');
             if (!el) return;
             const frases = [
-                'currículo bem elaborado',
-                'currículo profissional',
-                'currículo moderno',
-                'currículo que abre portas',
+                'em 5 minutos',
+                'que abre portas',
+                'no seu WhatsApp',
+                'que impressiona',
             ];
             let fi = 0, ci = 0, apagando = false, pausado = false;
 
@@ -9004,18 +8884,11 @@
             let totalCompartilhado = 0;
             let liberado = false;
 
-            // ── MOSTRAR TELA DE COMPARTILHAMENTO ──
+            // ── COMPARTILHAMENTO REMOVIDO: vai direto pro pagamento ──
             window.mostrarCompartilhamento = function () {
                 document.getElementById('secao-formulario').style.display = 'none';
-                const shareDesc = document.getElementById('share-desc');
-                if (shareDesc) {
-                    shareDesc.innerHTML = plano === 'carta-avulsa'
-                        ? 'Compartilhe o site no seu <strong style="color:var(--laranja2)">Status do WhatsApp</strong> e ajude mais gente a conseguir uma carta de apresentação profissional. Após concluir, seu pagamento será liberado automaticamente!'
-                        : 'Compartilhe o site no seu <strong style="color:var(--laranja2)">Status do WhatsApp</strong> e ajude mais gente a conquistar um emprego com um currículo profissional. Após concluir, seu pagamento será liberado automaticamente!';
-                }
-                const sec = document.getElementById('secao-compartilhar');
-                sec.style.display = 'block';
-                setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+                liberado = true;
+                irParaPagamento();
             };
 
             // ── LÓGICA DE COMPARTILHAMENTO ──
@@ -9662,6 +9535,184 @@
         } else {
             restaurarEntregaEmAndamento();
         }
+    </script>
+
+    <script>
+        /* ===== Formulário do currículo passo a passo (uma seção por vez) ===== */
+        (function () {
+            const form = document.getElementById('secao-formulario');
+            if (!form) return;
+            const wrap = form.querySelector('.form-wrap');
+            if (!wrap) return;
+            const btnPagar = document.getElementById('btn-pagar');
+            if (!btnPagar) return;
+
+            // cards que o fluxo do plano liga/desliga via style.display inline
+            const CONDICIONAIS = ['card-estagio-escolhas', 'card-foto'];
+            let steps = [];
+            let atual = 0;
+
+            const meta = document.createElement('div');
+            meta.className = 'stp-meta';
+            meta.innerHTML =
+                '<div class="stp-meta__label"><span id="stp-titulo">Etapa</span><small id="stp-contador">1 de 1</small></div>' +
+                '<div class="stp-bar"><div class="stp-bar__fill" id="stp-fill"></div></div>';
+            const navBtns = document.createElement('div');
+            navBtns.className = 'stp-nav';
+            navBtns.innerHTML =
+                '<button type="button" class="stp-voltar" id="stp-voltar">← Voltar</button>' +
+                '<button type="button" class="stp-prox" id="stp-prox">Próximo →</button>';
+            wrap.insertBefore(navBtns, btnPagar);
+            const planoBar = wrap.querySelector('.form-plano-bar');
+            if (planoBar) planoBar.after(meta); else wrap.prepend(meta);
+
+            const elTitulo = document.getElementById('stp-titulo');
+            const elContador = document.getElementById('stp-contador');
+            const elFill = document.getElementById('stp-fill');
+            const btnVoltar = document.getElementById('stp-voltar');
+            const btnProx = document.getElementById('stp-prox');
+
+            function tituloDoCard(card) {
+                const h = card && card.querySelector('.fcard-head h3');
+                return h ? h.textContent.trim() : 'Etapa';
+            }
+
+            // usa o style.display inline dos cards condicionais como fonte de
+            // verdade do "está no fluxo?", converte pra classe .stp-fora e limpa
+            // o inline pra não brigar com a CSS do stepper.
+            function sincronizarCondicionais() {
+                CONDICIONAIS.forEach(id => {
+                    const c = document.getElementById(id);
+                    if (!c) return;
+                    if (c.style.display === 'none') c.classList.add('stp-fora');
+                    else if (c.style.display === 'block' || c.style.display === '') {
+                        if (c.style.display === 'block') c.classList.remove('stp-fora');
+                    }
+                    c.style.display = '';
+                });
+            }
+
+            function rebuild() {
+                form.classList.add('stepper');
+                const rp = document.getElementById('rp-wrap');
+                if (rp) rp.style.setProperty('display', 'none', 'important');
+                sincronizarCondicionais();
+                steps = [...wrap.querySelectorAll('.fcard')].filter(c => !c.classList.contains('stp-fora'));
+                if (atual >= steps.length) atual = steps.length - 1;
+                if (atual < 0) atual = 0;
+                render();
+            }
+
+            function render() {
+                if (!steps.length) return;
+                steps.forEach((c, i) => c.classList.toggle('stp-oculto', i !== atual));
+                const n = steps.length;
+                elTitulo.textContent = tituloDoCard(steps[atual]);
+                elContador.textContent = (atual + 1) + ' de ' + n;
+                elFill.style.width = Math.round(((atual + 1) / n) * 100) + '%';
+                btnVoltar.disabled = atual === 0;
+                btnProx.textContent = (atual === n - 1) ? 'Continuar para pagamento →' : 'Próximo →';
+            }
+
+            function limparErros(card) {
+                card.querySelectorAll('.stp-erro').forEach(e => e.classList.remove('stp-erro'));
+            }
+
+            function validarEtapa(card) {
+                limparErros(card);
+                let ok = true, foco = null, alvo = null;
+
+                card.querySelectorAll('.fg').forEach(fg => {
+                    const label = fg.querySelector('label');
+                    const campo = fg.querySelector('input, textarea');
+                    if (!label || !campo) return;
+                    if (label.textContent.indexOf('*') === -1) return;
+                    if (campo.offsetParent === null) return; // campo escondido
+                    if (!campo.value.trim()) {
+                        ok = false; fg.classList.add('stp-erro');
+                        if (!alvo) { alvo = label.textContent.replace('*', '').trim(); foco = campo; }
+                    }
+                });
+
+                card.querySelectorAll('.escol-block').forEach(bl => {
+                    const t = bl.querySelector('.etitle');
+                    if (!t || t.textContent.indexOf('*') === -1) return;
+                    const radios = bl.querySelectorAll('input[type=radio]');
+                    if (radios.length && ![...radios].some(r => r.checked)) {
+                        ok = false; bl.classList.add('stp-erro');
+                        if (!alvo) alvo = t.textContent.replace('*', '').trim();
+                    }
+                });
+
+                const cnhLabel = [...card.querySelectorAll('label')].find(l => /CNH/i.test(l.textContent) && l.textContent.indexOf('*') > -1);
+                if (cnhLabel) {
+                    const grp = card.querySelectorAll('input[name="cnh"]');
+                    if (grp.length && ![...grp].some(r => r.checked)) {
+                        ok = false;
+                        cnhLabel.parentElement && cnhLabel.parentElement.classList.add('stp-erro');
+                        if (!alvo) alvo = 'Carteira de Motorista (CNH)';
+                    }
+                }
+
+                if (card.id === 'card-foto') {
+                    const src = (document.getElementById('prev-foto') || {}).src || '';
+                    if (!src.startsWith('data:image')) { ok = false; if (!alvo) alvo = 'sua foto'; }
+                }
+
+                if (!ok) {
+                    card.classList.remove('stp-shake'); void card.offsetWidth; card.classList.add('stp-shake');
+                    alert('Falta preencher: ' + (alvo || 'os campos obrigatórios desta etapa') + '.');
+                    if (foco) setTimeout(() => { try { foco.focus(); } catch (e) {} }, 60);
+                }
+                return ok;
+            }
+
+            function irPara(i) {
+                atual = Math.max(0, Math.min(steps.length - 1, i));
+                render();
+                setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+            }
+
+            btnVoltar.addEventListener('click', () => irPara(atual - 1));
+            btnProx.addEventListener('click', () => {
+                if (!steps.length) return;
+                if (!validarEtapa(steps[atual])) return;
+                if (atual === steps.length - 1) btnPagar.click();
+                else irPara(atual + 1);
+            });
+
+            // hooks: reconstrói o passo a passo quando o plano ou as escolhas
+            // do estágio mudam quais cards fazem parte do fluxo.
+            // a barra flutuante "X de 15 campos" (#rp-wrap) é reexibida por um
+            // setTimeout do monitoramento em ~400ms; observa e mantém escondida
+            // enquanto o passo a passo estiver ativo (o progresso "X de N" já
+            // cobre isso e sem poluir a tela).
+            const rpEl = document.getElementById('rp-wrap');
+            if (rpEl && window.MutationObserver) {
+                new MutationObserver(() => {
+                    if (form.classList.contains('stepper') && rpEl.style.display !== 'none') {
+                        rpEl.style.setProperty('display', 'none', 'important');
+                    }
+                }).observe(rpEl, { attributes: true, attributeFilter: ['style'] });
+            }
+
+            const _sel = window.selecionarPlano;
+            window.selecionarPlano = function (t) {
+                _sel(t);
+                if (t === 'carta-avulsa') {
+                    form.classList.remove('stepper');
+                    if (rpEl) rpEl.style.removeProperty('display');
+                    return;
+                }
+                atual = 0;
+                setTimeout(rebuild, 80);
+            };
+            ['estagio-foto', 'estagio-experiencia'].forEach(name => {
+                document.querySelectorAll('input[name="' + name + '"]').forEach(r => {
+                    r.addEventListener('change', () => setTimeout(rebuild, 40));
+                });
+            });
+        })();
     </script>
 </body>
 
