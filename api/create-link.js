@@ -3,6 +3,15 @@ const { salvarPedido, buscarUltimoCurriculoPago } = require('./_lib/pedidos');
 
 // O preço nunca vem do navegador: o cliente só manda qual plano escolheu,
 // e o valor cobrado é sempre o definido aqui no servidor.
+// Promoção de Fim de Ano (10/12/2026, pedido do Wesley): vale até 31/12/2026
+// 23:59 de Brasília. Depois disso volta sozinha ao preço normal do PLANOS.
+const PROMO_FIM = Date.parse('2027-01-01T00:00:00-03:00');
+const PROMO_CENTS = { premium: 1690, estagio: 1290, 'primeiro-emprego': 1090 };
+function centsDoPlano(plano, item) {
+  if (Date.now() < PROMO_FIM && PROMO_CENTS[plano]) return PROMO_CENTS[plano];
+  return item.cents;
+}
+
 const PLANOS = {
   basico: { cents: 990, description: 'Currículo Básico - WCurrículos' },
   premium: { cents: 1990, description: 'Currículo Premium - WCurrículos' },
@@ -97,7 +106,7 @@ module.exports = async (req, res) => {
     ? []
     : atualizacao
       ? [{ quantity: 1, price: ATUALIZACAO.cents, description: ATUALIZACAO.description }]
-      : [{ quantity: 1, price: item.cents, description: item.description }];
+      : [{ quantity: 1, price: centsDoPlano(plano, item), description: item.description }];
   // Na "carta-avulsa" a carta É o produto (preço já embutido em PLANOS
   // acima) — não cobrar o order bump de novo por cima.
   if (renovarMural) {
@@ -106,7 +115,7 @@ module.exports = async (req, res) => {
   if (item.renovacaoMural) {
     // Renovação é só o item dela: nenhum order bump entra junto.
     items.length = 0;
-    items.push({ quantity: 1, price: item.cents, description: item.description });
+    items.push({ quantity: 1, price: centsDoPlano(plano, item), description: item.description });
   }
   if (!item.renovacaoMural && cartaApresentacao && plano !== 'carta-avulsa') {
     items.push({ quantity: 1, price: CARTA_APRESENTACAO.cents, description: CARTA_APRESENTACAO.description });

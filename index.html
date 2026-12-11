@@ -11646,6 +11646,74 @@ body.modo-foco #natal-neve,body.modo-foco .natal-faixa-wrap{display:none!importa
 })();
 </script>
 
+    <style id="promo-fimdeano-css">
+        /* Promoção de Fim de Ano — até 31/12/2026 23:59 (Brasília). O JS só liga se estiver no prazo. */
+        .promo-faixa { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 16px; margin:18px auto 26px; max-width:760px; padding:14px 18px; border-radius:16px; background:linear-gradient(135deg,#0D1F3C,#13306A); border:1.5px solid #FF7A2F; box-shadow:0 0 0 0 rgba(255,122,47,.55); animation:promoPulso 2.2s ease-out infinite; color:#fff; text-align:center; }
+        .promo-faixa .pf-tit { font-family:'Sora',sans-serif; font-weight:800; font-size:1.02rem; letter-spacing:.2px; }
+        .promo-faixa .pf-tit b { color:#FF7A2F; }
+        .promo-faixa .pf-termina { width:100%; font-size:.72rem; text-transform:uppercase; letter-spacing:1.4px; opacity:.75; margin:-4px 0 -2px; }
+        .promo-faixa .pf-sub { width:100%; font-size:.8rem; opacity:.8; margin-top:-4px; }
+        .promo-relogio { display:flex; gap:6px; }
+        .promo-relogio .pr-c { min-width:46px; padding:6px 4px 4px; border-radius:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); }
+        .promo-relogio .pr-n { display:block; font-family:'Sora',sans-serif; font-weight:800; font-size:1.15rem; line-height:1; font-variant-numeric:tabular-nums; color:#fff; }
+        .promo-relogio .pr-l { display:block; font-size:.6rem; text-transform:uppercase; letter-spacing:.8px; opacity:.7; margin-top:3px; }
+        .plano.promo-on { position:relative; border-color:#FF7A2F !important; animation:promoBorda 2.2s ease-in-out infinite; }
+        .plano.promo-on .promo-selo { position:absolute; top:14px; left:14px; z-index:3; background:#FF7A2F; color:#fff; font-weight:800; font-size:.68rem; letter-spacing:.4px; padding:4px 8px; border-radius:999px; box-shadow:0 4px 12px rgba(255,122,47,.4); }
+        .preco .promo-de { display:block; font-size:.78rem; font-weight:600; color:#64748b; line-height:1.1; margin-bottom:2px; letter-spacing:0; }
+        .plano.premium .preco .promo-de, .plano.estagio .preco .promo-de { color:rgba(255,255,255,.82); }
+        .preco .promo-de s { text-decoration-thickness:2px; text-decoration-color:#FF7A2F; }
+        @keyframes promoPulso { 0%{box-shadow:0 0 0 0 rgba(255,122,47,.5)} 70%{box-shadow:0 0 0 12px rgba(255,122,47,0)} 100%{box-shadow:0 0 0 0 rgba(255,122,47,0)} }
+        @keyframes promoBorda { 0%,100%{box-shadow:0 0 0 1px rgba(255,122,47,.35),0 10px 30px rgba(255,122,47,.10)} 50%{box-shadow:0 0 0 3px rgba(255,122,47,.85),0 10px 34px rgba(255,122,47,.30)} }
+        @media (prefers-reduced-motion: reduce) { .promo-faixa, .plano.promo-on { animation:none; } }
+        @media (max-width:640px) { .promo-faixa { margin:12px 10px 18px; padding:12px; } .promo-relogio .pr-c { min-width:42px; } .preco .promo-de { font-size:.68rem; } .plano.promo-on .promo-selo { top:8px; left:8px; font-size:.6rem; padding:3px 7px; } }
+    </style>
+    <script id="promo-fimdeano-js">
+        (function () {
+            var FIM = Date.parse('2027-01-01T00:00:00-03:00'); // termina 31/12/2026 23:59:59 (Brasília)
+            if (Date.now() >= FIM || typeof planos === 'undefined') return;
+            // Tem que bater com PROMO_CENTS em api/create-link.js (é o servidor que cobra).
+            var PROMO = { premium: '16,90', estagio: '12,90', 'primeiro-emprego': '10,90' };
+            Object.keys(PROMO).forEach(function (k) {
+                if (!planos[k]) return;
+                var normal = planos[k].preco;
+                planos[k].preco = PROMO[k];
+                var card = document.getElementById('plano-' + k);
+                var pr = card && card.querySelector('.preco');
+                if (!pr) return;
+                var partes = PROMO[k].split(',');
+                pr.innerHTML = '<span class="promo-de">de <s>R$ ' + normal + '</s> por</span><sup>R$</sup>&nbsp;' + partes[0] + '<sub>,' + partes[1] + '</sub>';
+                var off = (parseFloat(normal.replace(',', '.')) - parseFloat(PROMO[k].replace(',', '.'))).toFixed(2).replace('.', ',');
+                var selo = document.createElement('div');
+                selo.className = 'promo-selo';
+                selo.textContent = '-R$ ' + off;
+                card.appendChild(selo);
+                card.classList.add('promo-on');
+            });
+            var grid = document.querySelector('#planos .planos-grid');
+            if (!grid) return;
+            var faixa = document.createElement('div');
+            faixa.className = 'promo-faixa';
+            faixa.innerHTML = '<div class="pf-tit">🔥 Promoção de <b>Fim de Ano</b></div><div class="pf-termina">termina em</div>' +
+                '<div class="promo-relogio" aria-live="off">' +
+                '<span class="pr-c"><span class="pr-n" data-u="d">0</span><span class="pr-l">dias</span></span>' +
+                '<span class="pr-c"><span class="pr-n" data-u="h">00</span><span class="pr-l">horas</span></span>' +
+                '<span class="pr-c"><span class="pr-n" data-u="m">00</span><span class="pr-l">min</span></span>' +
+                '<span class="pr-c"><span class="pr-n" data-u="s">00</span><span class="pr-l">seg</span></span></div>' +
+                '<div class="pf-sub">Preços promocionais válidos até 31/12, às 23h59.</div>';
+            grid.parentNode.insertBefore(faixa, grid);
+            var el = {}; ['d', 'h', 'm', 's'].forEach(function (u) { el[u] = faixa.querySelector('[data-u="' + u + '"]'); });
+            var dois = function (n) { return (n < 10 ? '0' : '') + n; };
+            function tique() {
+                var r = Math.floor((FIM - Date.now()) / 1000);
+                if (r <= 0) { location.reload(); return; } // acabou: recarrega já no preço normal
+                el.d.textContent = Math.floor(r / 86400);
+                el.h.textContent = dois(Math.floor(r % 86400 / 3600));
+                el.m.textContent = dois(Math.floor(r % 3600 / 60));
+                el.s.textContent = dois(r % 60);
+            }
+            tique(); setInterval(tique, 1000);
+        })();
+    </script>
 </body>
 
 </html>
