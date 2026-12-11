@@ -11030,7 +11030,18 @@
 
                 card.querySelectorAll('.fg').forEach(fg => {
                     const label = fg.querySelector('label');
-                    const campo = fg.querySelector('input, textarea');
+                    // 10/12/2026: qualidades por toque — vale o que foi marcado (fica no
+                    // #f-qual escondido), não o campo opcional "Outra qualidade?".
+                    if (fg.querySelector('#qx')) {
+                        const q = document.getElementById('f-qual');
+                        if (q && !q.value.trim()) {
+                            ok = false; fg.classList.add('stp-erro');
+                            if (!alvo) alvo = 'Qualidades (toque em pelo menos uma)';
+                        }
+                        return;
+                    }
+                    // ignora caixinhas (ex.: "Não fiz nenhum curso") ao achar o campo
+                    const campo = fg.querySelector('textarea:not([hidden]), input:not([type=checkbox]):not([type=radio])');
                     if (!label || !campo) return;
                     if (label.textContent.indexOf('*') === -1) return;
                     if (campo.offsetParent === null) return; // campo escondido
